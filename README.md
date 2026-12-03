@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg" width="190" alt="Prabath profile photo" />
+<img src="https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg?v=2" width="190" alt="Prabath profile photo" />
 
 # Hi, I'm Prabath 👋
 
