@@ -130,7 +130,7 @@ def render(data):
         + txt(286, 101, "UNDERGRADUATE STUDENT", 12, CYAN, 800)
         + txt(280, 163, C["name"], 62, FG, 800)
         + txt(286, 200, "B.Tech  ·  Computer Science & Engineering", 19, VIOLET, 700)
-        + txt(286, 235, "Learning by building practical, useful software.", 15, MUTED, 500)
+        + txt(286, 235, "Building practical software through continuous learning.", 15, MUTED, 500)
         + rect(870, 76, 355, 184, "#0B1424", 18, "#274565")
         + txt(895, 106, "LOCATION", 10, MUTED, 800)
         + txt(895, 130, C["location"], 17, FG, 700)
@@ -145,9 +145,9 @@ def render(data):
     # 02 — Focus areas.
     prompts = [
         ("CURRENT STUDIES", "B.Tech CSE Core at SRGEC."),
-        ("BUILDING", "AI assistants, web applications and creative tools."),
-        ("EXPLORING", "Python, full-stack development and computer vision."),
-        ("APPROACH", "Learn by building, testing and improving.")
+        ("BUILDING", "Web applications, AI-enabled tools and software prototypes."),
+        ("EXPLORING", "Applied AI, computer vision and full-stack development."),
+        ("APPROACH", "Practical experimentation, iteration and continuous learning.")
     ]
     body = ""
     for i, (heading, description) in enumerate(prompts):

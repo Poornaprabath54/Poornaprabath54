@@ -21,7 +21,7 @@
 
 ## Profile
 
-I’m a Computer Science undergraduate interested in building practical software and exploring how AI can improve everyday applications. My work so far spans web applications, AI-enabled prototypes, and hands-on technology projects.
+I’m a Computer Science undergraduate at SRGEC, interested in building practical software and exploring how AI can improve everyday applications. I enjoy turning ideas into working prototypes, testing them, and refining the user experience.
 
 **Areas of interest:** Web development · Applied AI · Computer vision · Software engineering
 
@@ -38,6 +38,10 @@ The projects below highlight work I’ve been building and iterating on.
 Project technologies are shown separately from subjects I’m currently learning.
 
 <img src="profile/cards/03-tech-stack.svg" width="100%" alt="Web foundations, project technologies, learning and tools"/>
+
+## Additional Hands-on Work
+
+A Raspberry Pi Pico robot integrating Bluetooth and voice-based control.
 
 ## GitHub Activity
 
