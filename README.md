@@ -4,7 +4,7 @@
 
 **Undergraduate Student · B.Tech CSE Core · SRGEC**
 
-Building practical software with web technologies and AI-assisted development.
+Exploring Computer Science, building projects and learning through practice.
 
 <a href="https://github.com/Poornaprabath54">GitHub</a> ·
 <a href="https://www.linkedin.com/in/poorna-prabath-neelapala/">LinkedIn</a> ·
