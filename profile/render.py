@@ -103,16 +103,20 @@ def render(data):
         + txt(126, 239, "LINKEDIN", 10, CYAN, 800, "middle")
     )
     body = (
-        f'<a href="{linkedin_url}" xlink:href="{linkedin_url}">{linkedin_logo}</a>'
+        '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="11 8" class="orbit"/>'
+        '<circle cx="126" cy="157" r="76" fill="#050B18" stroke="#1D4ED8" stroke-width="2"/>'
+        '<image x="60" y="91" width="132" height="132" href="https://avatars.githubusercontent.com/u/217157754?v=4" xlink:href="https://avatars.githubusercontent.com/u/217157754?v=4" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
+        '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
+        '<circle cx="126" cy="157" r="66" fill="none" stroke="#38BDF8" stroke-width="3" class="pulse"/>'
         + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
         + txt(255, 166, C["name"], 55, FG, 800)
-        + txt(258, 202, C["role"] + "  ·  B.TECH CSE CORE", 18, VIOLET, 800)
-        + txt(258, 236, "Building useful software with code and AI.", 15, MUTED)
-        + rect(855, 82, 370, 166, "#07152B", 18, "#1B3A63")
+        + txt(258, 202, "UNDERGRADUATE STUDENT  ·  CSE CORE", 18, VIOLET, 800)
+        + txt(258, 236, "Exploring technology and building through learning.", 15, MUTED)
+        + rect(855, 82, 370, 166, "#080D1A", 18, "#1D3B70")
         + txt(880, 112, "BASED IN", 11, MUTED, 800)
         + txt(880, 137, C["location"], 18, FG, 700)
-        + txt(880, 174, "STATUS", 11, MUTED, 800)
-        + txt(880, 198, "Undergraduate Student", 17, FG, 700)
+        + txt(880, 174, "STUDYING", 11, MUTED, 800)
+        + txt(880, 198, "B.Tech · CSE Core", 17, FG, 700)
         + txt(880, 228, "SRGEC  /  INDIA", 12, CYAN, 800)
         + '<rect x="258" y="253" width="965" height="3" rx="2" fill="url(#accent)"/>'
     )
