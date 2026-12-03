@@ -1,4 +1,4 @@
-import json, os, html, base64, urllib.request
+import json, os, html, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -7,18 +7,55 @@ OUT = P / "cards"
 OUT.mkdir(exist_ok=True)
 C = json.loads((P / "config.json").read_text(encoding="utf-8"))
 USER = C["username"]
-BG, FG, MUTED = "#0F1012", "#F3EEE6", "#A29C94"
-ORANGE, GOLD, SAGE, BLUSH = "#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"
-CSS = '<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spin{to{transform:rotate(360deg)}}.float{animation:float 4s ease-in-out infinite}.spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}</style>'
+BG = "#080B18"
+PANEL = "#10172A"
+FG = "#F4F7FF"
+MUTED = "#9AA8C7"
+CYAN = "#4DE2FF"
+VIOLET = "#9A7CFF"
+PINK = "#FF75C3"
+MINT = "#67F0C0"
+GOLD = "#FFD978"
+AVATAR_URL = "https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg"
 
-def esc(v):
-    return html.escape(str(v), quote=True)
+CSS = """<style>
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes shimmer{0%{stroke-dashoffset:500}100%{stroke-dashoffset:0}}
+@keyframes scan{0%{transform:translateY(-140px);opacity:0}20%{opacity:.22}80%{opacity:.22}100%{transform:translateY(280px);opacity:0}}
+.float{animation:drift 4.6s ease-in-out infinite}
+.orbit{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.scan{animation:scan 7s linear infinite}
+</style>"""
+
+DEFS = """<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0A1022"/><stop offset=".55" stop-color="#10172B"/><stop offset="1" stop-color="#17112B"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4DE2FF"/><stop offset=".52" stop-color="#9A7CFF"/><stop offset="1" stop-color="#FF75C3"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4DE2FF"/><stop offset="1" stop-color="#67F0C0"/></linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#6C83B9" stroke-opacity=".10" stroke-width="1"/></pattern>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>"""
+
+def esc(value):
+    return html.escape(str(value), quote=True)
 
 def txt(x, y, value, size=18, color=FG, weight=500, anchor="start"):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" font-family="Arial,sans-serif" font-size="{size}" font-weight="{weight}">{esc(value)}</text>'
 
-def card(title, body, height=250):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="{height}" viewBox="0 0 1280 {height}">{CSS}<rect x="1" y="1" width="1278" height="{height-2}" rx="18" fill="{BG}" stroke="#292C31" stroke-width="2"/>{txt(32,38,title.upper(),14,MUTED,700)}{body}</svg>'
+def rect(x, y, w, h, color=PANEL, radius=16, stroke="#263653"):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}" stroke="{stroke}" stroke-width="1.2"/>'
+
+def card(title, body, height=250, subtitle="POORNAPRABATH54  /  DEVELOPER PROFILE"):
+    base = (
+        f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#263653" stroke-width="2"/>'
+        f'<rect x="2" y="2" width="1276" height="{height-4}" rx="19" fill="url(#grid)"/>'
+        f'<path d="M30 54H1250" stroke="url(#accent)" stroke-width="2" opacity=".8"/>'
+        + txt(32, 32, title.upper(), 14, FG, 800)
+        + txt(1245, 32, subtitle, 10, MUTED, 700, "end")
+    )
+    return f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="{height}" viewBox="0 0 1280 {height}">{CSS}{DEFS}{base}{body}</svg>'
 
 def save(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
@@ -26,183 +63,235 @@ def save(name, content):
 def github_data():
     token = os.getenv("GITHUB_TOKEN")
     if not token:
-        print("GITHUB_TOKEN not available; rendering safe placeholders.")
+        print("GITHUB_TOKEN unavailable; using placeholders.")
         return None
     query = 'query($login:String!){user(login:$login){name avatarUrl followers{totalCount} repositories(first:100,ownerAffiliations:OWNER){totalCount nodes{name stargazerCount primaryLanguage{name}}} contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}'
     payload = json.dumps({"query": query, "variables": {"login": USER}}).encode()
     request = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=payload,
+        "https://api.github.com/graphql", data=payload,
         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "animated-profile-cards"}
     )
     try:
         with urllib.request.urlopen(request, timeout=25) as response:
             result = json.loads(response.read())
         if result.get("errors"):
-            print("GitHub GraphQL returned errors:", result["errors"])
+            print("GraphQL errors:", result["errors"])
         return result.get("data", {}).get("user")
     except Exception as error:
-        print("GitHub API unavailable; using placeholders:", error)
+        print("GitHub API unavailable:", error)
         return None
 
 def render(data):
     d = data or {}
     repos = d.get("repositories", {}).get("nodes", [])
-    stars = sum(r.get("stargazerCount", 0) for r in repos)
-    cal = d.get("contributionsCollection", {}).get("contributionCalendar", {})
-    total = cal.get("totalContributions", "—")
-    avatar_url = d.get("avatarUrl", "")
-    portrait_path = P / "assets" / "prabath-avatar.jpg"
-    portrait_data = base64.b64encode(portrait_path.read_bytes()).decode("ascii") if portrait_path.exists() else ""
-
-    if portrait_data:
-        avatar = f'<image x="48" y="78" width="145" height="145" href="data:image/jpeg;base64,{portrait_data}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
-    elif avatar_url:
-        avatar = f'<image x="48" y="78" width="145" height="145" href="{esc(avatar_url)}" clip-path="url(#avatar)"/>'
-    else:
-        avatar = f'<circle cx="120" cy="150" r="70" fill="#30343A"/>{txt(120,166,"P",46,GOLD,800,"middle")}'
-    body = (
-        '<defs><clipPath id="avatar"><circle cx="120" cy="150" r="70"/></clipPath>'
-        '<linearGradient id="ring"><stop stop-color="#FF8A3D"/><stop offset=".5" stop-color="#FFD45C"/><stop offset="1" stop-color="#8FD694"/></linearGradient></defs>'
-        '<circle cx="120" cy="150" r="80" fill="none" stroke="url(#ring)" stroke-width="5" class="spin"/>'
-        + avatar + txt(245,105,"~/github $ whoami",16,MUTED)
-        + txt(245,174,C["name"],56,FG,800)
-        + txt(248,214,C["role"]+" · CSE Core",20,ORANGE,700)
-        + txt(760,105,"📍 "+C["location"],18)
-        + txt(760,145,C["college"],16,MUTED)
-        + txt(760,180,"Learning: Python · Full-stack · AI",17,SAGE)
-        + txt(760,218,f"Followers {d.get('followers',{}).get('totalCount','—')}   Stars {stars}   Repos {d.get('repositories',{}).get('totalCount','—')}   Contributions {total}",15,GOLD)
-    )
-    save("01-header.svg", card("01 · Profile", body, 270))
-
-    body = ""
-    prompts = [
-        ("What are you building?", "AI-powered tools and practical software."),
-        ("What are you studying?", "B.Tech CSE Core at SRGEC."),
-        ("What are you learning?", "Python, full-stack and computer vision."),
-        ("What drives you?", "Turning ideas into useful technology.")
-    ]
-    for i, (question, answer) in enumerate(prompts):
-        y = 85 + i * 43
-        body += f'<rect x="35" y="{y-24}" width="470" height="33" rx="12" fill="#26292E"/>{txt(52,y,question,15)}'
-        body += f'<rect x="570" y="{y-24}" width="670" height="33" rx="12" fill="{ORANGE}"/>{txt(588,y,answer,15,BG,650)}'
-    save("02-about.svg", card("02 · About me", body, 270))
-
-    tags = (C["skills"] + C["learning"] + ["Git", "GitHub", "REST APIs", "Arduino", "Raspberry Pi Pico", "Flask", "Computer Vision", "Java"])[:24]
-    body = ""
-    for i, skill in enumerate(tags):
-        x, y = 35 + (i % 6) * 205, 95 + (i // 6) * 55
-        body += f'<rect x="{x}" y="{y-27}" width="178" height="38" rx="19" fill="#E9E1D5" class="float"/>{txt(x+89,y-2,skill,14,BG,700,"middle")}'
-    save("03-tech-stack.svg", card("03 · Tech stack", body, 285))
-
-    languages = {}
-    for repo in repos:
-        language = (repo.get("primaryLanguage") or {}).get("name")
-        if language:
-            languages[language] = languages.get(language, 0) + 1
-    body = ""
-    language_rows = sorted(languages.items(), key=lambda pair: pair[1], reverse=True)[:5]
-    if not language_rows:
-        language_rows = [("Waiting for GitHub data", 1)]
-    for i, (language, count) in enumerate(language_rows):
-        y = 100 + i * 32
-        body += f'<rect x="48" y="{y-16}" width="{min(520,70+count*55)}" height="17" rx="8" fill="{[ORANGE,GOLD,SAGE,BLUSH][i%4]}"/>{txt(600,y,language+" · "+str(count),16)}'
-    body += txt(850,115,"Live GitHub overview",21,GOLD,700) + txt(850,153,"Refreshes through GitHub Actions.",16,MUTED)
-    save("04-stats-languages.svg", card("04 · GitHub stats & languages", body, 270))
-
-    body = (
-        f'<circle cx="180" cy="150" r="68" fill="none" stroke="#30343A" stroke-width="15"/>'
-        f'<circle cx="180" cy="150" r="68" fill="none" stroke="{SAGE}" stroke-width="15" stroke-dasharray="290 430" transform="rotate(-90 180 150)"/>'
-        + txt(180,148,str(total),32,FG,800,"middle")
-        + txt(180,177,"total contributions",13,MUTED,500,"middle")
-        + txt(360,140,"Contribution overview",24,GOLD,700)
-        + txt(360,180,"Based on the GitHub contribution calendar.",16,MUTED)
-    )
-    save("05-streak.svg", card("05 · Contribution overview", body, 260))
-
-    days = [day.get("contributionCount", 0) for week in cal.get("weeks", []) for day in week.get("contributionDays", [])]
+    stars = sum(repo.get("stargazerCount", 0) for repo in repos)
+    calendar = d.get("contributionsCollection", {}).get("contributionCalendar", {})
+    total = calendar.get("totalContributions", "—")
+    follower_count = d.get("followers", {}).get("totalCount", "—")
+    repo_count = d.get("repositories", {}).get("totalCount", "—")
+    days = [day.get("contributionCount", 0) for week in calendar.get("weeks", []) for day in week.get("contributionDays", [])]
     if not days:
         days = [0] * 371
-    body = ""
-    for i, count in enumerate(days[-371:]):
-        x, y = 38 + (i // 7) * 17, 72 + (i % 7) * 19
-        color = "#1C1E22" if count == 0 else "#2E4429" if count < 3 else "#4C7A38" if count < 6 else SAGE if count < 9 else GOLD
-        body += f'<rect x="{x}" y="{y}" width="12" height="13" rx="3" fill="{color}"/>'
-    save("06-contribution-grid.svg", card("06 · Contribution calendar", body, 245))
 
-    body = ""
-    for i, count in enumerate((days[-60:] or [0] * 60)[-60:]):
-        height = 12 + min(count, 12) * 8
-        body += f'<rect x="{40+i*19}" y="{210-height}" width="11" height="{height}" rx="3" fill="{ORANGE if count>6 else GOLD if count>3 else SAGE}"/>'
-    save("07-activity.svg", card("07 · Recent contribution activity", body, 250))
+    # 01 — Profile header with the photo stored in this public repository.
+    body = (
+        '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="11 8" class="orbit"/>'
+        '<circle cx="126" cy="157" r="78" fill="#111A31" stroke="#40537C" stroke-width="2"/>'
+        f'<image x="60" y="91" width="132" height="132" href="{AVATAR_URL}" xlink:href="{AVATAR_URL}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
+        '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
+        '<circle cx="126" cy="157" r="66" fill="none" stroke="#4DE2FF" stroke-width="2" class="pulse"/>'
+        + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
+        + txt(255, 166, C["name"], 55, FG, 800)
+        + txt(258, 202, C["role"] + "  ·  CSE CORE", 18, VIOLET, 800)
+        + txt(258, 236, "Building useful software with code and AI.", 15, MUTED)
+        + rect(855, 82, 370, 166, "#111A31", 18, "#33466B")
+        + txt(880, 112, "BASED IN", 11, MUTED, 800)
+        + txt(880, 137, C["location"], 18, FG, 700)
+        + txt(880, 174, "STUDYING", 11, MUTED, 800)
+        + txt(880, 198, "B.Tech · CSE Core", 17, FG, 700)
+        + txt(880, 228, "SRGEC  /  INDIA", 12, CYAN, 800)
+        + '<rect x="258" y="253" width="965" height="3" rx="2" fill="url(#accent)"/>'
+    )
+    save("01-header.svg", card("01 / Profile", body, 285, "WELCOME TO MY DIGITAL SPACE"))
 
+    # 02 — About panel.
+    prompts = [
+        ("01  WHAT I BUILD", "AI-powered tools and practical software."),
+        ("02  WHAT I STUDY", "Computer Science and Engineering."),
+        ("03  WHAT I LEARN", "Python, full-stack and computer vision."),
+        ("04  MY APPROACH", "Learn by building. Improve every iteration.")
+    ]
+    body = ""
+    for i, (question, answer) in enumerate(prompts):
+        y = 83 + i * 43
+        body += rect(38, y-20, 495, 34, "#121D36", 10, "#263D62") + txt(55, y+2, question, 13, CYAN, 800)
+        body += rect(558, y-20, 680, 34, "#1A1B3A", 10, "#423A73") + txt(575, y+2, answer, 14, FG, 600)
+    save("02-about.svg", card("02 / About me", body, 260))
+
+    # 03 — Skill orbit / chips.
+    skills = (C.get("skills", []) + C.get("learning", []) + ["Git", "GitHub", "Arduino", "Raspberry Pi Pico", "Flask", "Computer Vision"])[:20]
+    body = ""
+    colors = [CYAN, VIOLET, PINK, MINT]
+    for i, skill in enumerate(skills):
+        x = 38 + (i % 5) * 245
+        y = 91 + (i // 5) * 48
+        color = colors[i % len(colors)]
+        body += f'<g class="float" style="animation-delay:{(i%5)*.18}s">{rect(x, y-24, 214, 32, "#121D36", 16, color)}{txt(x+107, y-3, skill, 13, color, 700, "middle")}</g>'
+    body += txt(40, 235, "CURRENT TOOLKIT  ·  GROWING WITH EVERY PROJECT", 11, MUTED, 800)
+    save("03-tech-stack.svg", card("03 / Skills & learning", body, 260))
+
+    # 04 — Metrics and repository language distribution.
     metrics = [
-        ("REPOSITORIES", d.get("repositories", {}).get("totalCount", "—"), GOLD),
-        ("STARS", stars, "#BFC4CC"),
-        ("FOLLOWERS", d.get("followers", {}).get("totalCount", "—"), ORANGE),
-        ("CONTRIBUTIONS", total, SAGE)
+        ("REPOSITORIES", repo_count, CYAN),
+        ("STARS", stars, GOLD),
+        ("FOLLOWERS", follower_count, VIOLET),
+        ("CONTRIBUTIONS", total, MINT)
     ]
     body = ""
     for i, (label, value, color) in enumerate(metrics):
-        x = 55 + i * 300
-        body += f'<path d="M{x+35} 90h70v62q-35 28-70 0z" fill="{color}"/>'
-        body += txt(x+70,205,str(value),24,FG,800,"middle") + txt(x+70,230,label,13,MUTED,600,"middle")
-    save("08-trophies.svg", card("08 · Trophy cabinet", body, 260))
+        x = 38 + i * 304
+        body += rect(x, 76, 278, 78, "#111A31", 14, "#2D4267")
+        body += txt(x+18, 101, label, 11, MUTED, 800) + txt(x+18, 137, value, 27, color, 800)
+    language_counts = {}
+    for repo in repos:
+        language = (repo.get("primaryLanguage") or {}).get("name")
+        if language:
+            language_counts[language] = language_counts.get(language, 0) + 1
+    body += txt(40, 191, "REPOSITORY LANGUAGE MIX", 12, FG, 800)
+    language_rows = sorted(language_counts.items(), key=lambda item: item[1], reverse=True)[:4]
+    if not language_rows:
+        language_rows = [("Language data appears after refresh", 0)]
+    maximum = max([count for _, count in language_rows] + [1])
+    for i, (language, count) in enumerate(language_rows):
+        y = 216 + i * 24
+        body += txt(40, y, language, 12, MUTED, 600)
+        body += f'<rect x="330" y="{y-12}" width="760" height="9" rx="5" fill="#202B45"/>'
+        width = max(0, 760 * count / maximum) if count else 0
+        body += f'<rect x="330" y="{y-12}" width="{width}" height="9" rx="5" fill="url(#accent)"/>'
+        body += txt(1120, y, count, 12, CYAN, 700)
+    save("04-stats-languages.svg", card("04 / GitHub analytics", body, 320))
 
+    # 05 — Contribution summary, accurately using annual contribution total.
+    body = (
+        '<circle cx="178" cy="158" r="71" fill="none" stroke="#202B45" stroke-width="14"/>'
+        '<circle cx="178" cy="158" r="71" fill="none" stroke="url(#accent)" stroke-width="14" stroke-dasharray="300 446" transform="rotate(-90 178 158)" filter="url(#glow)"/>'
+        + txt(178, 153, total, 31, FG, 800, "middle")
+        + txt(178, 180, "THIS YEAR", 11, MUTED, 800, "middle")
+        + txt(330, 127, "CONSISTENCY BUILDS MOMENTUM", 21, CYAN, 800)
+        + txt(330, 168, "Your public contribution history, refreshed automatically.", 16, FG)
+        + txt(330, 205, "Keep learning. Keep shipping. Keep improving.", 15, VIOLET, 700)
+    )
+    save("05-streak.svg", card("05 / Contribution summary", body, 260))
+
+    # 06 — Annual contribution heatmap.
     body = ""
-    for i, label in enumerate(["Pair Extraordinaire", "Pull Shark", "Quickdraw", "YOLO", "Galaxy Brain", "Starstruck"]):
-        x = 55 + i * 200
-        color = [GOLD, ORANGE, SAGE, BLUSH][i % 4]
-        body += f'<polygon points="{x+50},72 {x+88},95 {x+88},139 {x+50},161 {x+12},139 {x+12},95" fill="{color}" class="float"/>'
-        body += txt(x+50,124,str(i+1),23,BG,800,"middle") + txt(x+50,190,label,13,FG,600,"middle")
-    body += txt(35,225,"Illustrative slots — replace with verified account achievements.",13,MUTED)
-    save("09-achievements.svg", card("09 · GitHub achievements", body, 250))
+    for i, count in enumerate(days[-371:]):
+        x = 35 + (i // 7) * 17
+        y = 78 + (i % 7) * 18
+        color = "#17223B" if count == 0 else "#244767" if count < 3 else "#267B91" if count < 6 else "#3CBFAF" if count < 9 else "#A0F4DB"
+        body += f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{color}"/>'
+    body += txt(38, 222, "LESS", 10, MUTED, 700) + txt(125, 222, "MORE", 10, CYAN, 700)
+    for i, color in enumerate(["#17223B", "#244767", "#267B91", "#3CBFAF", "#A0F4DB"]):
+        body += f'<rect x="{75+i*12}" y="213" width="9" height="9" rx="2" fill="{color}"/>'
+    save("06-contribution-grid.svg", card("06 / Contribution map", body, 245))
 
+    # 07 — Last 60 days bars.
+    body = ""
+    recent = (days[-60:] or [0] * 60)[-60:]
+    max_day = max(recent + [1])
+    for i, count in enumerate(recent):
+        height = 20 + (count / max_day) * 125
+        x = 42 + i * 19
+        y = 196 - height
+        color = CYAN if count == 0 else VIOLET if count < max_day * .4 else PINK if count < max_day * .75 else MINT
+        body += f'<rect x="{x}" y="{y}" width="11" height="{height}" rx="5" fill="{color}" opacity=".9"/>'
+    body += txt(42, 225, "60 DAYS AGO", 11, MUTED, 700) + txt(1235, 225, "TODAY", 11, CYAN, 700, "end")
+    save("07-activity.svg", card("07 / Recent activity", body, 250))
+
+    # 08 — Achievement-style metric showcase; not fake GitHub trophies.
+    labels = [
+        ("OPEN SOURCE", "Repositories", repo_count, CYAN),
+        ("COMMUNITY", "Followers", follower_count, VIOLET),
+        ("APPRECIATION", "Stars", stars, PINK),
+        ("CONSISTENCY", "Contributions", total, MINT)
+    ]
+    body = ""
+    for i, (top, label, value, color) in enumerate(labels):
+        x = 38 + i * 304
+        body += rect(x, 82, 278, 126, "#111A31", 16, "#2D4267")
+        body += f'<circle cx="{x+55}" cy="125" r="24" fill="none" stroke="{color}" stroke-width="3" class="pulse"/>'
+        body += txt(x+55, 132, "✦", 19, color, 800, "middle")
+        body += txt(x+96, 112, top, 11, MUTED, 800)
+        body += txt(x+96, 143, label, 15, FG, 700)
+        body += txt(x+22, 187, value, 21, color, 800)
+    save("08-trophies.svg", card("08 / Milestones", body, 250))
+
+    # 09 — Keep this honest: achievement badges only after a user earns them.
+    body = ""
+    badges = ["PAIR EXTRAORDINAIRE", "PULL SHARK", "QUICKDRAW", "YOLO", "GALAXY BRAIN", "STARSTRUCK"]
+    for i, label in enumerate(badges):
+        x = 36 + i * 205
+        color = [CYAN, VIOLET, PINK, MINT, GOLD, CYAN][i]
+        body += rect(x, 88, 180, 82, "#111A31", 14, "#2D4267")
+        body += f'<circle cx="{x+34}" cy="129" r="18" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
+        body += txt(x+34, 135, "?", 17, color, 800, "middle")
+        body += txt(x+60, 124, "NOT YET", 11, MUTED, 800)
+        body += txt(x+60, 146, label, 9, FG, 700)
+    body += txt(40, 208, "Achievement placeholders are intentionally unclaimed. Earned badges can be displayed here.", 13, MUTED)
+    save("09-achievements.svg", card("09 / GitHub achievements", body, 245))
+
+    # 10 — Competitive programming profile links.
     platforms = [
-        ("LeetCode", "Add solved count", C["links"].get("leetcode", "")),
-        ("CodeChef", "Add rating", C["links"].get("codechef", "")),
-        ("GeeksforGeeks", "Add score", C["links"].get("geeksforgeeks", "")),
-        ("HackerRank", "Add badges", C["links"].get("hackerrank", ""))
+        ("LeetCode", C["links"].get("leetcode", "")),
+        ("CodeChef", C["links"].get("codechef", "")),
+        ("GeeksforGeeks", C["links"].get("geeksforgeeks", "")),
+        ("HackerRank", C["links"].get("hackerrank", ""))
     ]
     body = ""
-    for i, (name, detail, url) in enumerate(platforms):
-        x = 35 + i * 310
-        color = [ORANGE, BLUSH, SAGE, GOLD][i]
-        content = f'<rect x="{x}" y="82" width="280" height="112" rx="16" fill="{color}"/>'
-        content += txt(x+18,125,name,21,BG,800) + txt(x+18,163,detail,15,BG,600)
+    for i, (name, url) in enumerate(platforms):
+        x = 38 + i * 304
+        color = [GOLD, CYAN, VIOLET, MINT][i]
+        content = rect(x, 88, 278, 106, "#111A31", 16, color)
+        content += txt(x+18, 127, name, 21, FG, 800)
+        content += txt(x+18, 161, "OPEN PROFILE" if url else "PROFILE NOT LINKED", 11, color, 800)
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>' if url else content
-    save("10-coding-platforms.svg", card("10 · Competitive programming", body, 235))
+    body += txt(40, 222, "Add your coding-platform URLs in profile/config.json to activate these cards.", 12, MUTED)
+    save("10-coding-platforms.svg", card("10 / Competitive coding", body, 250))
 
+    # 11 — Project showcase.
     body = ""
-    for i, project in enumerate(C["projects"]):
-        x, y = 35 + (i % 2) * 620, 65 + (i // 2) * 100
-        color = [ORANGE, SAGE, GOLD, BLUSH][i % 4]
+    projects = C.get("projects", [])
+    for i, project in enumerate(projects[:4]):
+        x = 38 + (i % 2) * 615
+        y = 78 + (i // 2) * 91
         name, description, language, url = project
-        content = f'<rect x="{x}" y="{y}" width="590" height="82" rx="14" fill="{color}"/>'
-        content += txt(x+17,y+29,name,18,BG,800) + txt(x+17,y+55,description,13,BG,600) + txt(x+520,y+29,language,12,BG,700)
+        color = [CYAN, VIOLET, PINK, MINT][i % 4]
+        content = rect(x, y, 586, 76, "#111A31", 14, "#2D4267")
+        content += f'<circle cx="{x+34}" cy="{y+37}" r="7" fill="{color}" filter="url(#glow)"/>'
+        content += txt(x+58, y+29, name, 17, FG, 800)
+        content += txt(x+58, y+53, description, 12, MUTED)
+        content += txt(x+555, y+30, language, 10, color, 800, "end")
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>' if url else content
-    save("11-projects.svg", card("11 · Selected projects", body, 270))
+    save("11-projects.svg", card("11 / Selected projects", body, 270))
 
+    # 12 — Social links.
     social = [
-        ("GitHub", "github", C["links"].get("github", "")),
-        ("LinkedIn", "linkedin", C["links"].get("linkedin", "")),
-        ("Email", "email", C["links"].get("email", "")),
-        ("LeetCode", "leetcode", C["links"].get("leetcode", "")),
-        ("CodeChef", "codechef", C["links"].get("codechef", "")),
-        ("GeeksforGeeks", "geeksforgeeks", C["links"].get("geeksforgeeks", "")),
-        ("HackerRank", "hackerrank", C["links"].get("hackerrank", ""))
+        ("GITHUB", C["links"].get("github", "")),
+        ("LINKEDIN", C["links"].get("linkedin", "")),
+        ("EMAIL", "mailto:" + C["links"].get("email", "") if C["links"].get("email") else "")
     ]
     body = ""
-    for i, (label, key, url) in enumerate(social):
-        x = 28 + i * 178
-        href = ("mailto:" + url) if key == "email" and url and not url.startswith("mailto:") else url
-        shape = f'<rect x="{x}" y="75" width="160" height="48" rx="12" fill="#26292E" stroke="{ORANGE}"/>'
-        item = shape + txt(x+80,105,label,14,FG,700,"middle")
-        body += f'<a href="{esc(href)}" xlink:href="{esc(href)}">{item}</a>' if href else item
-    body += txt(40,190,"Thanks for stopping by — let's build something that scales.",23,GOLD,700)
-    save("12-links-footer.svg", card("12 · Find me online", body, 235))
+    for i, (label, url) in enumerate(social):
+        x = 110 + i * 365
+        color = [CYAN, VIOLET, PINK][i]
+        item = rect(x, 89, 310, 62, "#111A31", 14, color)
+        item += txt(x+155, 127, label, 16, FG, 800, "middle")
+        body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{item}</a>' if url else item
+    body += txt(640, 207, "LET'S CONNECT  ·  BUILD SOMETHING MEANINGFUL", 17, CYAN, 800, "middle")
+    body += txt(640, 234, C["name"] + "  /  " + C["role"], 13, MUTED, 600, "middle")
+    save("12-links-footer.svg", card("12 / Connect", body, 260))
 
-    print("Rendered 12 profile SVG cards for", USER, "at", datetime.now(timezone.utc).isoformat())
+    print("Rendered 12 neon profile cards for", USER, "at", datetime.now(timezone.utc).isoformat())
 
 if __name__ == "__main__":
     render(github_data())
