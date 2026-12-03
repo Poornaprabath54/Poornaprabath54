@@ -1,46 +1,49 @@
 {
   "username": "Poornaprabath54",
   "name": "Prabath",
-  "role": "Undergraduate Student",
+  "role": "Undergraduate Student · B.Tech CSE Core",
   "location": "Andhra Pradesh, India",
   "college": "Seshadri Rao Gudlavalleru Engineering College",
+  "skills": [
+    "HTML",
+    "CSS"
+  ],
+  "project_technologies": [
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "Groq API",
+    "MiniMax API"
+  ],
   "learning": [
     "Python",
     "Full-stack development",
-    "AI-assisted development",
-    "Computer vision"
+    "Computer vision",
+    "AI-assisted development"
   ],
-  "skills": [
-    "HTML",
-    "CSS",
-    "AI tools",
-    "MS Office",
-    "Photo designing"
+  "tools": [
+    "Git & GitHub",
+    "AI development tools",
+    "MS Office"
   ],
   "projects": [
     [
       "PRABATH AI Global FAQ",
-      "AI-powered FAQ assistant.",
-      "JavaScript",
+      "Multi-topic FAQ chatbot with contextual follow-up conversations.",
+      "Node.js · Express · Groq",
       "https://github.com/Poornaprabath54/PRABATH-AI-Global-FAQ"
     ],
     [
-      "SONORA",
-      "AI music-generation application.",
-      "JavaScript",
-      "https://github.com/Poornaprabath54"
+      "SONORA — Music Studio",
+      "Music discovery, taste-based search and original AI music generation.",
+      "Node.js · MiniMax",
+      "https://github.com/Poornaprabath54/CodeAlpha_MusicGeneration/tree/main/MusicGeneration"
     ],
     [
       "ClearBites",
-      "Transparent food discovery for dietary needs and budget.",
-      "JavaScript",
+      "Food discovery concept focused on dietary needs and budget transparency.",
+      "Web prototype",
       "https://clearbites.vercel.app/"
-    ],
-    [
-      "Pico Bluetooth Robot",
-      "Multi-control Raspberry Pi Pico robot.",
-      "C",
-      "https://github.com/Poornaprabath54"
     ]
   ],
   "links": {

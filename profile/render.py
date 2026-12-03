@@ -158,24 +158,25 @@ def render(data):
         body += txt(x+20, y+49, description, 14, FG, 600)
     save("02-about.svg", card("02 / Focus areas", body, 260))
 
-    # 03 — Technical foundations, current learning and practical tools.
+    # 03 — Clear distinction between foundations, project stack and current learning.
     skill_groups = [
-        ("FOUNDATIONS", ["HTML", "CSS"]),
-        ("LEARNING NOW", ["Python", "Full-stack", "AI-assisted dev", "Computer vision"]),
-        ("TOOLS & MAKING", ["AI tools", "Git & GitHub", "Arduino", "Raspberry Pi Pico", "Flask", "MS Office", "Photo design"])
+        ("WEB FOUNDATIONS", C.get("skills", [])),
+        ("PROJECT TECHNOLOGIES", C.get("project_technologies", [])),
+        ("CURRENTLY LEARNING", C.get("learning", [])),
+        ("TOOLS & WORKFLOW", C.get("tools", []))
     ]
     body = ""
     for row, (label, items) in enumerate(skill_groups):
-        y = 94 + row * 61
-        body += txt(40, y+2, label, 12, MUTED, 800)
+        y = 82 + row * 51
+        body += txt(40, y+2, label, 11, MUTED, 800)
         x = 285
         for item in items:
-            width = max(76, min(190, len(item) * 8 + 30))
-            body += rect(x, y-21, width, 34, "#0B1424", 12, "#315276")
-            body += txt(x+width/2, y+1, item, 12, CYAN, 700, "middle")
-            x += width + 12
-    body += txt(40, 258, "A PRACTICAL TOOLKIT  ·  GROWING THROUGH PROJECTS", 10, MUTED, 800)
-    save("03-tech-stack.svg", card("03 / Skills & learning", body, 280))
+            width = max(76, min(190, len(item) * 7.5 + 28))
+            body += rect(x, y-19, width, 31, "#0B1424", 11, "#315276")
+            body += txt(x+width/2, y+1, item, 11, CYAN, 700, "middle")
+            x += width + 10
+    body += txt(40, 286, "FOUNDATIONS  ·  PRACTICAL PROJECT WORK  ·  CONTINUOUS LEARNING", 10, MUTED, 800)
+    save("03-tech-stack.svg", card("03 / Technical profile", body, 305))
 
     # 04 — Metrics and repository language distribution.
     metrics = [
@@ -187,7 +188,7 @@ def render(data):
     body = ""
     for i, (label, value, color) in enumerate(metrics):
         x = 38 + i * 304
-        body += rect(x, 76, 278, 78, "#07152B", 14, "#1B3A63")
+        body += rect(x, 76, 278, 78, "#0B1424", 14, "#274565")
         body += txt(x+18, 101, label, 11, MUTED, 800) + txt(x+18, 137, value, 27, color, 800)
     language_counts = {}
     for repo in repos:
@@ -210,7 +211,7 @@ def render(data):
 
     # 05 — Contribution summary, accurately using annual contribution total.
     body = (
-        '<circle cx="178" cy="158" r="71" fill="none" stroke="#122947" stroke-width="14"/>'
+        '<circle cx="178" cy="158" r="71" fill="none" stroke="#13263F" stroke-width="14"/>'
         '<circle cx="178" cy="158" r="71" fill="none" stroke="url(#accent)" stroke-width="14" stroke-dasharray="300 446" transform="rotate(-90 178 158)" filter="url(#glow)"/>'
         + txt(178, 153, total, 31, FG, 800, "middle")
         + txt(178, 180, "THIS YEAR", 11, MUTED, 800, "middle")
@@ -225,10 +226,10 @@ def render(data):
     for i, count in enumerate(days[-371:]):
         x = 35 + (i // 7) * 17
         y = 78 + (i % 7) * 18
-        color = "#0C1B30" if count == 0 else "#123A68" if count < 3 else "#1C4F8A" if count < 6 else "#2B6FC1" if count < 9 else "#8CBDFB"
+        color = "#101E32" if count == 0 else "#183B64" if count < 3 else "#24558C" if count < 6 else "#3B82F6" if count < 9 else "#BFDBFE"
         body += f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{color}"/>'
     body += txt(38, 222, "LESS", 10, MUTED, 700) + txt(125, 222, "MORE", 10, CYAN, 700)
-    for i, color in enumerate(["#0C1B30", "#123A68", "#1C4F8A", "#2B6FC1", "#8CBDFB"]):
+    for i, color in enumerate(["#101E32", "#183B64", "#24558C", "#3B82F6", "#BFDBFE"]):
         body += f'<rect x="{75+i*12}" y="213" width="9" height="9" rx="2" fill="{color}"/>'
     save("06-contribution-grid.svg", card("06 / Contribution map", body, 245))
 
@@ -255,7 +256,7 @@ def render(data):
     body = ""
     for i, (top, label, value, color) in enumerate(labels):
         x = 38 + i * 304
-        body += rect(x, 82, 278, 126, "#07152B", 16, "#1B3A63")
+        body += rect(x, 82, 278, 126, "#0B1424", 16, "#274565")
         body += f'<circle cx="{x+55}" cy="125" r="24" fill="none" stroke="{color}" stroke-width="3" class="pulse"/>'
         body += txt(x+55, 132, "✦", 19, color, 800, "middle")
         body += txt(x+96, 112, top, 11, MUTED, 800)
@@ -269,7 +270,7 @@ def render(data):
     for i, label in enumerate(badges):
         x = 36 + i * 205
         color = [CYAN, VIOLET, PINK, MINT, GOLD, CYAN][i]
-        body += rect(x, 88, 180, 82, "#07152B", 14, "#1B3A63")
+        body += rect(x, 88, 180, 82, "#0B1424", 14, "#274565")
         body += f'<circle cx="{x+34}" cy="129" r="18" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
         body += txt(x+34, 135, "?", 17, color, 800, "middle")
         body += txt(x+60, 124, "NOT YET", 11, MUTED, 800)
@@ -288,28 +289,33 @@ def render(data):
     for i, (name, url) in enumerate(platforms):
         x = 38 + i * 304
         color = [GOLD, CYAN, VIOLET, MINT][i]
-        content = rect(x, 88, 278, 106, "#07152B", 16, color)
+        content = rect(x, 88, 278, 106, "#0B1424", 16, color)
         content += txt(x+18, 127, name, 21, FG, 800)
         content += txt(x+18, 161, "OPEN PROFILE" if url else "PROFILE NOT LINKED", 11, color, 800)
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>' if url else content
     body += txt(40, 222, "Add your coding-platform URLs in profile/config.json to activate these cards.", 12, MUTED)
     save("10-coding-platforms.svg", card("10 / Competitive coding", body, 250))
 
-    # 11 — Project showcase.
+    # 11 — Three verified featured projects with explicit source/demo actions.
     body = ""
     projects = C.get("projects", [])
-    for i, project in enumerate(projects[:4]):
-        x = 38 + (i % 2) * 615
-        y = 78 + (i // 2) * 91
-        name, description, language, url = project
-        color = [CYAN, VIOLET, PINK, MINT][i % 4]
-        content = rect(x, y, 586, 76, "#07152B", 14, "#1B3A63")
-        content += f'<circle cx="{x+34}" cy="{y+37}" r="7" fill="{color}" filter="url(#glow)"/>'
-        content += txt(x+58, y+29, name, 17, FG, 800)
-        content += txt(x+58, y+53, description, 12, MUTED)
-        content += txt(x+555, y+30, language, 10, color, 800, "end")
-        body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>' if url else content
-    save("11-projects.svg", card("11 / Selected projects", body, 270))
+    for i, project in enumerate(projects[:3]):
+        name, description, stack, url = project
+        y = 76 + i * 66
+        color = [CYAN, VIOLET, PINK][i % 3]
+        content = rect(38, y, 1204, 54, "#0B1424", 12, "#274565")
+        content += txt(58, y+22, f"{i+1:02d}", 11, color, 800)
+        content += txt(96, y+22, name, 15, FG, 800)
+        content += txt(96, y+42, description, 12, MUTED, 500)
+        content += txt(930, y+23, stack, 11, color, 700, "end")
+        action = "LIVE DEMO" if "clearbites.vercel.app" in url else "VIEW SOURCE"
+        if url:
+            content += txt(1208, y+23, action + "  ↗", 10, CYAN, 800, "end")
+            body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>'
+        else:
+            content += txt(1208, y+23, "DETAILS AVAILABLE", 10, MUTED, 700, "end")
+            body += content
+    save("11-projects.svg", card("11 / Featured work", body, 285))
 
     # 12 — Social links.
     social = [
@@ -321,7 +327,7 @@ def render(data):
     for i, (label, url) in enumerate(social):
         x = 110 + i * 365
         color = [CYAN, VIOLET, PINK][i]
-        item = rect(x, 89, 310, 62, "#07152B", 14, color)
+        item = rect(x, 89, 310, 62, "#0B1424", 14, color)
         item += txt(x+155, 127, label, 16, FG, 800, "middle")
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{item}</a>' if url else item
     body += txt(640, 207, "LET'S CONNECT  ·  BUILD SOMETHING MEANINGFUL", 17, CYAN, 800, "middle")
