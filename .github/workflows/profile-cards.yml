@@ -30,5 +30,6 @@ jobs:
           git add profile/cards
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh animated profile cards"
+            git pull --rebase origin main
             git push
           fi
