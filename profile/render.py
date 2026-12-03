@@ -23,10 +23,19 @@ CSS = """<style>
 @keyframes pulse{0%,100%{opacity:.68}50%{opacity:1}}
 @keyframes shimmer{0%{stroke-dashoffset:500}100%{stroke-dashoffset:0}}
 @keyframes scan{0%{transform:translateY(-140px);opacity:0}20%{opacity:.12}80%{opacity:.12}100%{transform:translateY(280px);opacity:0}}
+@keyframes aura-left{0%{transform:translate(0,0) scale(1);opacity:.58}100%{transform:translate(34px,-12px) scale(1.08);opacity:.82}}
+@keyframes aura-right{0%{transform:translate(0,0) scale(1);opacity:.48}100%{transform:translate(-28px,10px) scale(1.1);opacity:.72}}
+@keyframes particle-glow{0%,100%{opacity:.18}50%{opacity:.72}}
 .float{animation:drift 6.5s ease-in-out infinite}
 .orbit{transform-box:fill-box;transform-origin:center;animation:spin 42s linear infinite}
 .pulse{animation:pulse 5.5s ease-in-out infinite}
 .scan{animation:scan 10s linear infinite}
+.ambient-left{transform-box:fill-box;transform-origin:center;animation:aura-left 25s ease-in-out infinite alternate}
+.ambient-right{transform-box:fill-box;transform-origin:center;animation:aura-right 29s ease-in-out infinite alternate}
+.ambient-particle{animation:particle-glow 6.5s ease-in-out infinite}
+.ambient-particle.delay-1{animation-delay:1.2s}
+.ambient-particle.delay-2{animation-delay:2.8s}
+.ambient-particle.delay-3{animation-delay:4.1s}
 </style>"""
 
 DEFS = """<defs>
@@ -34,6 +43,8 @@ DEFS = """<defs>
 <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60A5FA"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
 <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60A5FA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
 <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#3B82F6" stroke-opacity=".07" stroke-width="1"/></pattern>
+<radialGradient id="ambientBlue"><stop offset="0" stop-color="#2563EB" stop-opacity=".30"/><stop offset=".52" stop-color="#2563EB" stop-opacity=".12"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+<radialGradient id="ambientCyan"><stop offset="0" stop-color="#0EA5E9" stop-opacity=".24"/><stop offset=".55" stop-color="#0EA5E9" stop-opacity=".09"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
 <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>"""
 
@@ -51,10 +62,22 @@ def rect(x, y, w, h, color=PANEL, radius=16, stroke="#233B5A"):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}" stroke="{stroke}" stroke-width="1.2"/>'
 
 def card(title, body, height=250, subtitle="PRABATH  /  COMPUTER SCIENCE UNDERGRADUATE"):
+    backdrop = (
+        f'<defs><clipPath id="cardClip"><rect x="1" y="1" width="1278" height="{height-2}" rx="20"/></clipPath></defs>'
+        f'<g clip-path="url(#cardClip)">'
+        f'<g class="ambient-left"><ellipse cx="190" cy="{height*0.48:.1f}" rx="260" ry="150" fill="url(#ambientBlue)"/></g>'
+        f'<g class="ambient-right"><ellipse cx="1100" cy="{height*0.62:.1f}" rx="240" ry="150" fill="url(#ambientCyan)"/></g>'
+        f'<circle class="ambient-particle" cx="430" cy="{height*0.27:.1f}" r="2" fill="#93C5FD"/>'
+        f'<circle class="ambient-particle delay-1" cx="700" cy="{height*0.73:.1f}" r="1.6" fill="#60A5FA"/>'
+        f'<circle class="ambient-particle delay-2" cx="930" cy="{height*0.32:.1f}" r="1.8" fill="#7DD3FC"/>'
+        f'<circle class="ambient-particle delay-3" cx="570" cy="{height*0.58:.1f}" r="1.4" fill="#BFDBFE"/>'
+        f'</g>'
+    )
     base = (
-        f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#1B3558" stroke-width="2"/>'
-        f'<rect x="2" y="2" width="1276" height="{height-4}" rx="19" fill="url(#grid)"/>'
-        f'<path d="M30 54H1250" stroke="url(#accent)" stroke-width="2" opacity=".8"/>'
+        f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#233B5A" stroke-width="2"/>'
+        + backdrop
+        + f'<rect x="2" y="2" width="1276" height="{height-4}" rx="19" fill="url(#grid)"/>'
+        + f'<path d="M30 54H1250" stroke="url(#accent)" stroke-width="1.6" opacity=".76"/>'
         + txt(32, 32, title.upper(), 14, FG, 800)
         + txt(1245, 32, subtitle, 10, MUTED, 700, "end")
     )
