@@ -11,9 +11,14 @@ on:
       - ".github/workflows/profile-cards.yml"
 permissions:
   contents: write
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,9 +32,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/cards
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python profile/render.py
+            git add profile/cards
+            if git diff --cached --quiet; then
+              echo "Profile cards are already up to date."
+              exit 0
+            fi
             git commit -m "chore: refresh animated profile cards"
-            git pull --rebase origin main
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main-branch update; retrying from latest main."
+          done
+          exit 1

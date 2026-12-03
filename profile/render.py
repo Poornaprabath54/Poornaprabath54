@@ -1,4 +1,4 @@
-import json, os, html, urllib.request
+import json, os, html, urllib.request, base64
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -36,6 +36,10 @@ DEFS = """<defs>
 <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#28476F" stroke-opacity=".10" stroke-width="1"/></pattern>
 <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>"""
+
+def avatar_data_uri():
+    image_path = P / "assets" / "prabath-avatar.jpg"
+    return "data:image/jpeg;base64," + base64.b64encode(image_path.read_bytes()).decode("ascii")
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -82,6 +86,7 @@ def github_data():
 
 def render(data):
     d = data or {}
+    avatar_uri = avatar_data_uri()
     repos = d.get("repositories", {}).get("nodes", [])
     stars = sum(repo.get("stargazerCount", 0) for repo in repos)
     calendar = d.get("contributionsCollection", {}).get("contributionCalendar", {})
@@ -92,7 +97,7 @@ def render(data):
     if not days:
         days = [0] * 371
 
-    # 01 — Animated, clickable LinkedIn mark; no personal portrait is used.
+    # 01 — Animated portrait with a self-contained image source for GitHub README rendering.
     linkedin_url = esc(C["links"].get("linkedin", ""))
     linkedin_logo = (
         '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="11 8" class="orbit"/>'
@@ -105,7 +110,7 @@ def render(data):
     body = (
         '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="11 8" class="orbit"/>'
         '<circle cx="126" cy="157" r="76" fill="#050B18" stroke="#1D4ED8" stroke-width="2"/>'
-        '<image x="60" y="91" width="132" height="132" href="https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg" xlink:href="https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
+        'f'<image x="60" y="91" width="132" height="132" href="{avatar_uri}" xlink:href="{avatar_uri}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>''
         '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
         '<circle cx="126" cy="157" r="66" fill="none" stroke="#38BDF8" stroke-width="3" class="pulse"/>'
         + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
