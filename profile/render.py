@@ -1,4 +1,4 @@
-import json, os, html, urllib.request
+import json, os, html, base64, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -52,8 +52,12 @@ def render(data):
     cal = d.get("contributionsCollection", {}).get("contributionCalendar", {})
     total = cal.get("totalContributions", "—")
     avatar_url = d.get("avatarUrl", "")
+    portrait_path = P / "assets" / "prabath-avatar.jpg"
+    portrait_data = base64.b64encode(portrait_path.read_bytes()).decode("ascii") if portrait_path.exists() else ""
 
-    if avatar_url:
+    if portrait_data:
+        avatar = f'<image x="48" y="78" width="145" height="145" href="data:image/jpeg;base64,{portrait_data}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
+    elif avatar_url:
         avatar = f'<image x="48" y="78" width="145" height="145" href="{esc(avatar_url)}" clip-path="url(#avatar)"/>'
     else:
         avatar = f'<circle cx="120" cy="150" r="70" fill="#30343A"/>{txt(120,166,"P",46,GOLD,800,"middle")}'
