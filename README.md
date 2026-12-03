@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg?v=2" width="190" alt="Prabath profile photo" />
+<a href="https://www.linkedin.com/in/poorna-prabath-neelapala/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect with Prabath on LinkedIn" /></a>
 
 # Hi, I'm Prabath 👋
 
