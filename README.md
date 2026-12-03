@@ -1,10 +1,8 @@
 <div align="center">
 
-<a href="https://www.linkedin.com/in/poorna-prabath-neelapala/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect with Prabath on LinkedIn" /></a>
-
 # Hi, I'm Prabath 👋
 
-**Junior Software Developer · B.Tech CSE Core · SRGEC**
+**Undergraduate Student · B.Tech CSE Core · SRGEC**
 
 Building practical software with web technologies and AI-assisted development.
 
