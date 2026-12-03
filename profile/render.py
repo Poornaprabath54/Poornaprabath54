@@ -16,7 +16,6 @@ VIOLET = "#9A7CFF"
 PINK = "#FF75C3"
 MINT = "#67F0C0"
 GOLD = "#FFD978"
-AVATAR_URL = "https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg?v=2"
 
 CSS = """<style>
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -93,13 +92,14 @@ def render(data):
     if not days:
         days = [0] * 371
 
-    # 01 — Profile header with the photo stored in this public repository.
+    # 01 — Animated LinkedIn logo badge; no personal portrait is used.
     body = (
         '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="11 8" class="orbit"/>'
-        '<circle cx="126" cy="157" r="78" fill="#111A31" stroke="#40537C" stroke-width="2"/>'
-        f'<image x="60" y="91" width="132" height="132" href="{AVATAR_URL}" xlink:href="{AVATAR_URL}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
-        '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
+        '<circle cx="126" cy="157" r="72" fill="#111A31" stroke="#40537C" stroke-width="2"/>'
+        '<rect x="78" y="109" width="96" height="96" rx="20" fill="#0A66C2" stroke="#4DE2FF" stroke-width="2.5"/>'
+        '<text x="126" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-5">in</text>'
         '<circle cx="126" cy="157" r="66" fill="none" stroke="#4DE2FF" stroke-width="2" class="pulse"/>'
+        + txt(126, 239, "LINKEDIN", 10, CYAN, 800, "middle")
         + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
         + txt(255, 166, C["name"], 55, FG, 800)
         + txt(258, 202, C["role"] + "  ·  CSE CORE", 18, VIOLET, 800)
