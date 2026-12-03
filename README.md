@@ -1,41 +1,58 @@
 <div align="center">
 
-<img src="profile/cards/01-header.svg" width="100%" alt="Prabath — undergraduate computer science profile"/>
+<img src="profile/cards/01-header.svg" width="100%" alt="Prabath — computer science undergraduate"/>
 
 <p>
   <strong>Undergraduate Student · B.Tech CSE Core</strong><br/>
   Seshadri Rao Gudlavalleru Engineering College · Andhra Pradesh, India
 </p>
 
-<p>Building practical software and exploring web development, AI-assisted tools and computer vision.</p>
+<p>
+  <a href="https://www.linkedin.com/in/poorna-prabath-neelapala/">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Poornaprabath54">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:poornaprabath2008@gmail.com">Email</a>
+</p>
 
 </div>
 
 ---
 
-## About & Focus
+## Profile
 
-<img src="profile/cards/02-about.svg" width="100%" alt="Academic background and current focus areas"/>
+I’m a Computer Science undergraduate interested in building practical software and exploring how AI can improve everyday applications. My work so far spans web applications, AI-enabled prototypes, and hands-on technology projects.
 
-## Selected Projects
+**Areas of interest:** Web development · Applied AI · Computer vision · Software engineering
 
-<img src="profile/cards/11-projects.svg" width="100%" alt="Selected software and engineering projects"/>
+**Currently learning:** Python · Full-stack development · Computer vision
 
-## Technical Skills & Learning
+## Featured Projects
 
-<img src="profile/cards/03-tech-stack.svg" width="100%" alt="Technical foundations, current learning and tools"/>
+The projects below highlight work I’ve been building and iterating on.
 
-## GitHub Overview
+<img src="profile/cards/11-projects.svg" width="100%" alt="Selected projects with source and demo links"/>
 
-<img src="profile/cards/04-stats-languages.svg" width="100%" alt="GitHub repository and activity statistics"/>
+## Technical Profile
+
+Project technologies are shown separately from subjects I’m currently learning.
+
+<img src="profile/cards/03-tech-stack.svg" width="100%" alt="Web foundations, project technologies, learning and tools"/>
+
+## GitHub Activity
+
 <img src="profile/cards/06-contribution-grid.svg" width="100%" alt="GitHub contribution activity"/>
 
-## Connect
-
-<div align="center">
-<img src="profile/cards/12-links-footer.svg" width="100%" alt="GitHub, LinkedIn and email links"/>
-</div>
-
 ---
 
-<sub>GitHub metrics and contribution activity are generated from public profile data. Profile cards refresh automatically through GitHub Actions.</sub>
+<div align="center">
+
+**Open to learning, collaborating, and building useful things.**
+
+[LinkedIn](https://www.linkedin.com/in/poorna-prabath-neelapala/) ·
+[GitHub](https://github.com/Poornaprabath54) ·
+[Email](mailto:poornaprabath2008@gmail.com)
+
+</div>
+
+<sub>Profile cards are generated from this repository and refreshed automatically. Project descriptions reflect prototype scope; external services and API availability may change.</sub>
