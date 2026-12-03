@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "profile/**"
+      - "profile/config.json"
+      - "profile/render.py"
       - ".github/workflows/profile-cards.yml"
 permissions:
   contents: write
