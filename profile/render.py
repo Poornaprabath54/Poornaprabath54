@@ -110,7 +110,7 @@ def render(data):
     body = (
         '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="11 8" class="orbit"/>'
         '<circle cx="126" cy="157" r="76" fill="#050B18" stroke="#1D4ED8" stroke-width="2"/>'
-        'f'<image x="60" y="91" width="132" height="132" href="{avatar_uri}" xlink:href="{avatar_uri}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>''
+        f'<image x="60" y="91" width="132" height="132" href="{avatar_uri}" xlink:href="{avatar_uri}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
         '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
         '<circle cx="126" cy="157" r="66" fill="none" stroke="#38BDF8" stroke-width="3" class="pulse"/>'
         + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
