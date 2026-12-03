@@ -1,0 +1,55 @@
+{
+  "username": "Poornaprabath54",
+  "name": "Prabath",
+  "role": "Junior Software Developer",
+  "location": "Andhra Pradesh, India",
+  "college": "Seshadri Rao Gudlavalleru Engineering College",
+  "learning": [
+    "Python",
+    "Full-stack development",
+    "AI-assisted development",
+    "Computer vision"
+  ],
+  "skills": [
+    "HTML",
+    "CSS",
+    "AI tools",
+    "MS Office",
+    "Photo designing"
+  ],
+  "projects": [
+    [
+      "PRABATH AI Global FAQ",
+      "AI-powered FAQ assistant.",
+      "JavaScript",
+      "https://github.com/Poornaprabath54/PRABATH-AI-Global-FAQ"
+    ],
+    [
+      "SONORA",
+      "AI music-generation application.",
+      "JavaScript",
+      "https://github.com/Poornaprabath54"
+    ],
+    [
+      "ClearBites",
+      "Transparent food discovery for dietary needs and budget.",
+      "JavaScript",
+      "https://clearbites.vercel.app/"
+    ],
+    [
+      "Pico Bluetooth Robot",
+      "Multi-control Raspberry Pi Pico robot.",
+      "C",
+      "https://github.com/Poornaprabath54"
+    ]
+  ],
+  "links": {
+    "github": "https://github.com/Poornaprabath54",
+    "linkedin": "https://www.linkedin.com/in/poorna-prabath-neelapala/",
+    "email": "poornaprabath2008@gmail.com",
+    "leetcode": "",
+    "codechef": "",
+    "geeksforgeeks": "",
+    "hackerrank": ""
+  }
+}
