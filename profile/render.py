@@ -7,15 +7,15 @@ OUT = P / "cards"
 OUT.mkdir(exist_ok=True)
 C = json.loads((P / "config.json").read_text(encoding="utf-8"))
 USER = C["username"]
-BG = "#080B18"
-PANEL = "#10172A"
-FG = "#F4F7FF"
-MUTED = "#9AA8C7"
-CYAN = "#4DE2FF"
-VIOLET = "#9A7CFF"
-PINK = "#FF75C3"
-MINT = "#67F0C0"
-GOLD = "#FFD978"
+BG = "#030712"
+PANEL = "#07152B"
+FG = "#EAF2FF"
+MUTED = "#8298B8"
+CYAN = "#3B82F6"
+VIOLET = "#1D4ED8"
+PINK = "#60A5FA"
+MINT = "#2563EB"
+GOLD = "#93C5FD"
 
 CSS = """<style>
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -30,10 +30,10 @@ CSS = """<style>
 </style>"""
 
 DEFS = """<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0A1022"/><stop offset=".55" stop-color="#10172B"/><stop offset="1" stop-color="#17112B"/></linearGradient>
-<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4DE2FF"/><stop offset=".52" stop-color="#9A7CFF"/><stop offset="1" stop-color="#FF75C3"/></linearGradient>
-<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4DE2FF"/><stop offset="1" stop-color="#67F0C0"/></linearGradient>
-<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#6C83B9" stroke-opacity=".10" stroke-width="1"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#061329"/><stop offset="1" stop-color="#0B1E3A"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B82F6"/><stop offset=".52" stop-color="#1D4ED8"/><stop offset="1" stop-color="#60A5FA"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#28476F" stroke-opacity=".10" stroke-width="1"/></pattern>
 <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>"""
 
@@ -43,12 +43,12 @@ def esc(value):
 def txt(x, y, value, size=18, color=FG, weight=500, anchor="start"):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" font-family="Arial,sans-serif" font-size="{size}" font-weight="{weight}">{esc(value)}</text>'
 
-def rect(x, y, w, h, color=PANEL, radius=16, stroke="#263653"):
+def rect(x, y, w, h, color=PANEL, radius=16, stroke="#1B3558"):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}" stroke="{stroke}" stroke-width="1.2"/>'
 
-def card(title, body, height=250, subtitle="POORNAPRABATH54  /  DEVELOPER PROFILE"):
+def card(title, body, height=250, subtitle="POORNAPRABATH54  /  UNDERGRADUATE PROFILE"):
     base = (
-        f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#263653" stroke-width="2"/>'
+        f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#1B3558" stroke-width="2"/>'
         f'<rect x="2" y="2" width="1276" height="{height-4}" rx="19" fill="url(#grid)"/>'
         f'<path d="M30 54H1250" stroke="url(#accent)" stroke-width="2" opacity=".8"/>'
         + txt(32, 32, title.upper(), 14, FG, 800)
@@ -92,23 +92,27 @@ def render(data):
     if not days:
         days = [0] * 371
 
-    # 01 — Animated LinkedIn logo badge; no personal portrait is used.
-    body = (
+    # 01 — Animated, clickable LinkedIn mark; no personal portrait is used.
+    linkedin_url = esc(C["links"].get("linkedin", ""))
+    linkedin_logo = (
         '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="11 8" class="orbit"/>'
-        '<circle cx="126" cy="157" r="72" fill="#111A31" stroke="#40537C" stroke-width="2"/>'
-        '<rect x="78" y="109" width="96" height="96" rx="20" fill="#0A66C2" stroke="#4DE2FF" stroke-width="2.5"/>'
+        '<circle cx="126" cy="157" r="72" fill="#07152B" stroke="#21416B" stroke-width="2"/>'
+        '<rect x="78" y="109" width="96" height="96" rx="20" fill="#174A86" stroke="#3B82F6" stroke-width="2.5"/>'
         '<text x="126" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-5">in</text>'
-        '<circle cx="126" cy="157" r="66" fill="none" stroke="#4DE2FF" stroke-width="2" class="pulse"/>'
+        '<circle cx="126" cy="157" r="66" fill="none" stroke="#3B82F6" stroke-width="2" class="pulse"/>'
         + txt(126, 239, "LINKEDIN", 10, CYAN, 800, "middle")
+    )
+    body = (
+        f'<a href="{linkedin_url}" xlink:href="{linkedin_url}">{linkedin_logo}</a>'
         + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
         + txt(255, 166, C["name"], 55, FG, 800)
-        + txt(258, 202, C["role"] + "  ·  CSE CORE", 18, VIOLET, 800)
+        + txt(258, 202, C["role"] + "  ·  B.TECH CSE CORE", 18, VIOLET, 800)
         + txt(258, 236, "Building useful software with code and AI.", 15, MUTED)
-        + rect(855, 82, 370, 166, "#111A31", 18, "#33466B")
+        + rect(855, 82, 370, 166, "#07152B", 18, "#1B3A63")
         + txt(880, 112, "BASED IN", 11, MUTED, 800)
         + txt(880, 137, C["location"], 18, FG, 700)
-        + txt(880, 174, "STUDYING", 11, MUTED, 800)
-        + txt(880, 198, "B.Tech · CSE Core", 17, FG, 700)
+        + txt(880, 174, "STATUS", 11, MUTED, 800)
+        + txt(880, 198, "Undergraduate Student", 17, FG, 700)
         + txt(880, 228, "SRGEC  /  INDIA", 12, CYAN, 800)
         + '<rect x="258" y="253" width="965" height="3" rx="2" fill="url(#accent)"/>'
     )
@@ -124,8 +128,8 @@ def render(data):
     body = ""
     for i, (question, answer) in enumerate(prompts):
         y = 83 + i * 43
-        body += rect(38, y-20, 495, 34, "#121D36", 10, "#263D62") + txt(55, y+2, question, 13, CYAN, 800)
-        body += rect(558, y-20, 680, 34, "#1A1B3A", 10, "#423A73") + txt(575, y+2, answer, 14, FG, 600)
+        body += rect(38, y-20, 495, 34, "#091A32", 10, "#1B3A63") + txt(55, y+2, question, 13, CYAN, 800)
+        body += rect(558, y-20, 680, 34, "#0C2242", 10, "#254D86") + txt(575, y+2, answer, 14, FG, 600)
     save("02-about.svg", card("02 / About me", body, 260))
 
     # 03 — Skill orbit / chips.
@@ -136,7 +140,7 @@ def render(data):
         x = 38 + (i % 5) * 245
         y = 91 + (i // 5) * 48
         color = colors[i % len(colors)]
-        body += f'<g class="float" style="animation-delay:{(i%5)*.18}s">{rect(x, y-24, 214, 32, "#121D36", 16, color)}{txt(x+107, y-3, skill, 13, color, 700, "middle")}</g>'
+        body += f'<g class="float" style="animation-delay:{(i%5)*.18}s">{rect(x, y-24, 214, 32, "#091A32", 16, color)}{txt(x+107, y-3, skill, 13, color, 700, "middle")}</g>'
     body += txt(40, 235, "CURRENT TOOLKIT  ·  GROWING WITH EVERY PROJECT", 11, MUTED, 800)
     save("03-tech-stack.svg", card("03 / Skills & learning", body, 260))
 
@@ -150,7 +154,7 @@ def render(data):
     body = ""
     for i, (label, value, color) in enumerate(metrics):
         x = 38 + i * 304
-        body += rect(x, 76, 278, 78, "#111A31", 14, "#2D4267")
+        body += rect(x, 76, 278, 78, "#07152B", 14, "#1B3A63")
         body += txt(x+18, 101, label, 11, MUTED, 800) + txt(x+18, 137, value, 27, color, 800)
     language_counts = {}
     for repo in repos:
@@ -165,7 +169,7 @@ def render(data):
     for i, (language, count) in enumerate(language_rows):
         y = 216 + i * 24
         body += txt(40, y, language, 12, MUTED, 600)
-        body += f'<rect x="330" y="{y-12}" width="760" height="9" rx="5" fill="#202B45"/>'
+        body += f'<rect x="330" y="{y-12}" width="760" height="9" rx="5" fill="#122947"/>'
         width = max(0, 760 * count / maximum) if count else 0
         body += f'<rect x="330" y="{y-12}" width="{width}" height="9" rx="5" fill="url(#accent)"/>'
         body += txt(1120, y, count, 12, CYAN, 700)
@@ -173,7 +177,7 @@ def render(data):
 
     # 05 — Contribution summary, accurately using annual contribution total.
     body = (
-        '<circle cx="178" cy="158" r="71" fill="none" stroke="#202B45" stroke-width="14"/>'
+        '<circle cx="178" cy="158" r="71" fill="none" stroke="#122947" stroke-width="14"/>'
         '<circle cx="178" cy="158" r="71" fill="none" stroke="url(#accent)" stroke-width="14" stroke-dasharray="300 446" transform="rotate(-90 178 158)" filter="url(#glow)"/>'
         + txt(178, 153, total, 31, FG, 800, "middle")
         + txt(178, 180, "THIS YEAR", 11, MUTED, 800, "middle")
@@ -188,10 +192,10 @@ def render(data):
     for i, count in enumerate(days[-371:]):
         x = 35 + (i // 7) * 17
         y = 78 + (i % 7) * 18
-        color = "#17223B" if count == 0 else "#244767" if count < 3 else "#267B91" if count < 6 else "#3CBFAF" if count < 9 else "#A0F4DB"
+        color = "#0C1B30" if count == 0 else "#123A68" if count < 3 else "#1C4F8A" if count < 6 else "#2B6FC1" if count < 9 else "#8CBDFB"
         body += f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{color}"/>'
     body += txt(38, 222, "LESS", 10, MUTED, 700) + txt(125, 222, "MORE", 10, CYAN, 700)
-    for i, color in enumerate(["#17223B", "#244767", "#267B91", "#3CBFAF", "#A0F4DB"]):
+    for i, color in enumerate(["#0C1B30", "#123A68", "#1C4F8A", "#2B6FC1", "#8CBDFB"]):
         body += f'<rect x="{75+i*12}" y="213" width="9" height="9" rx="2" fill="{color}"/>'
     save("06-contribution-grid.svg", card("06 / Contribution map", body, 245))
 
@@ -218,7 +222,7 @@ def render(data):
     body = ""
     for i, (top, label, value, color) in enumerate(labels):
         x = 38 + i * 304
-        body += rect(x, 82, 278, 126, "#111A31", 16, "#2D4267")
+        body += rect(x, 82, 278, 126, "#07152B", 16, "#1B3A63")
         body += f'<circle cx="{x+55}" cy="125" r="24" fill="none" stroke="{color}" stroke-width="3" class="pulse"/>'
         body += txt(x+55, 132, "✦", 19, color, 800, "middle")
         body += txt(x+96, 112, top, 11, MUTED, 800)
@@ -232,7 +236,7 @@ def render(data):
     for i, label in enumerate(badges):
         x = 36 + i * 205
         color = [CYAN, VIOLET, PINK, MINT, GOLD, CYAN][i]
-        body += rect(x, 88, 180, 82, "#111A31", 14, "#2D4267")
+        body += rect(x, 88, 180, 82, "#07152B", 14, "#1B3A63")
         body += f'<circle cx="{x+34}" cy="129" r="18" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
         body += txt(x+34, 135, "?", 17, color, 800, "middle")
         body += txt(x+60, 124, "NOT YET", 11, MUTED, 800)
@@ -251,7 +255,7 @@ def render(data):
     for i, (name, url) in enumerate(platforms):
         x = 38 + i * 304
         color = [GOLD, CYAN, VIOLET, MINT][i]
-        content = rect(x, 88, 278, 106, "#111A31", 16, color)
+        content = rect(x, 88, 278, 106, "#07152B", 16, color)
         content += txt(x+18, 127, name, 21, FG, 800)
         content += txt(x+18, 161, "OPEN PROFILE" if url else "PROFILE NOT LINKED", 11, color, 800)
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{content}</a>' if url else content
@@ -266,7 +270,7 @@ def render(data):
         y = 78 + (i // 2) * 91
         name, description, language, url = project
         color = [CYAN, VIOLET, PINK, MINT][i % 4]
-        content = rect(x, y, 586, 76, "#111A31", 14, "#2D4267")
+        content = rect(x, y, 586, 76, "#07152B", 14, "#1B3A63")
         content += f'<circle cx="{x+34}" cy="{y+37}" r="7" fill="{color}" filter="url(#glow)"/>'
         content += txt(x+58, y+29, name, 17, FG, 800)
         content += txt(x+58, y+53, description, 12, MUTED)
@@ -284,14 +288,14 @@ def render(data):
     for i, (label, url) in enumerate(social):
         x = 110 + i * 365
         color = [CYAN, VIOLET, PINK][i]
-        item = rect(x, 89, 310, 62, "#111A31", 14, color)
+        item = rect(x, 89, 310, 62, "#07152B", 14, color)
         item += txt(x+155, 127, label, 16, FG, 800, "middle")
         body += f'<a href="{esc(url)}" xlink:href="{esc(url)}">{item}</a>' if url else item
     body += txt(640, 207, "LET'S CONNECT  ·  BUILD SOMETHING MEANINGFUL", 17, CYAN, 800, "middle")
     body += txt(640, 234, C["name"] + "  /  " + C["role"], 13, MUTED, 600, "middle")
     save("12-links-footer.svg", card("12 / Connect", body, 260))
 
-    print("Rendered 12 neon profile cards for", USER, "at", datetime.now(timezone.utc).isoformat())
+    print("Rendered 12 dark blue profile cards for", USER, "at", datetime.now(timezone.utc).isoformat())
 
 if __name__ == "__main__":
     render(github_data())
