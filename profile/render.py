@@ -16,7 +16,7 @@ VIOLET = "#9A7CFF"
 PINK = "#FF75C3"
 MINT = "#67F0C0"
 GOLD = "#FFD978"
-AVATAR_URL = "https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg"
+AVATAR_URL = "https://raw.githubusercontent.com/Poornaprabath54/Poornaprabath54/main/profile/assets/prabath-avatar.jpg?v=2"
 
 CSS = """<style>
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
