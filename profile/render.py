@@ -7,34 +7,34 @@ OUT = P / "cards"
 OUT.mkdir(exist_ok=True)
 C = json.loads((P / "config.json").read_text(encoding="utf-8"))
 USER = C["username"]
-BG = "#030712"
-PANEL = "#07152B"
-FG = "#EAF2FF"
-MUTED = "#8298B8"
-CYAN = "#3B82F6"
-VIOLET = "#1D4ED8"
-PINK = "#60A5FA"
-MINT = "#2563EB"
-GOLD = "#93C5FD"
+BG = "#050914"
+PANEL = "#0B1424"
+FG = "#EAF1FC"
+MUTED = "#91A2BB"
+CYAN = "#60A5FA"
+VIOLET = "#3B82F6"
+PINK = "#38BDF8"
+MINT = "#7DD3FC"
+GOLD = "#BFDBFE"
 
 CSS = """<style>
-@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.68}50%{opacity:1}}
 @keyframes shimmer{0%{stroke-dashoffset:500}100%{stroke-dashoffset:0}}
-@keyframes scan{0%{transform:translateY(-140px);opacity:0}20%{opacity:.22}80%{opacity:.22}100%{transform:translateY(280px);opacity:0}}
-.float{animation:drift 4.6s ease-in-out infinite}
-.orbit{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
-.pulse{animation:pulse 2.8s ease-in-out infinite}
-.scan{animation:scan 7s linear infinite}
+@keyframes scan{0%{transform:translateY(-140px);opacity:0}20%{opacity:.12}80%{opacity:.12}100%{transform:translateY(280px);opacity:0}}
+.float{animation:drift 6.5s ease-in-out infinite}
+.orbit{transform-box:fill-box;transform-origin:center;animation:spin 42s linear infinite}
+.pulse{animation:pulse 5.5s ease-in-out infinite}
+.scan{animation:scan 10s linear infinite}
 </style>"""
 
 DEFS = """<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#061329"/><stop offset="1" stop-color="#0B1E3A"/></linearGradient>
-<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B82F6"/><stop offset=".52" stop-color="#1D4ED8"/><stop offset="1" stop-color="#60A5FA"/></linearGradient>
-<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
-<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#28476F" stroke-opacity=".10" stroke-width="1"/></pattern>
-<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050914"/><stop offset=".58" stop-color="#08162A"/><stop offset="1" stop-color="#0D203A"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60A5FA"/><stop offset=".52" stop-color="#3B82F6"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60A5FA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#3B82F6" stroke-opacity=".07" stroke-width="1"/></pattern>
+<filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>"""
 
 def avatar_data_uri():
@@ -45,12 +45,12 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 def txt(x, y, value, size=18, color=FG, weight=500, anchor="start"):
-    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" font-family="Arial,sans-serif" font-size="{size}" font-weight="{weight}">{esc(value)}</text>'
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="{size}" font-weight="{weight}">{esc(value)}</text>'
 
-def rect(x, y, w, h, color=PANEL, radius=16, stroke="#1B3558"):
+def rect(x, y, w, h, color=PANEL, radius=16, stroke="#233B5A"):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}" stroke="{stroke}" stroke-width="1.2"/>'
 
-def card(title, body, height=250, subtitle="POORNAPRABATH54  /  UNDERGRADUATE PROFILE"):
+def card(title, body, height=250, subtitle="PRABATH  /  COMPUTER SCIENCE UNDERGRADUATE"):
     base = (
         f'<rect x="1" y="1" width="1278" height="{height-2}" rx="20" fill="url(#bg)" stroke="#1B3558" stroke-width="2"/>'
         f'<rect x="2" y="2" width="1276" height="{height-4}" rx="19" fill="url(#grid)"/>'
@@ -97,61 +97,62 @@ def render(data):
     if not days:
         days = [0] * 371
 
-    # 01 — Animated portrait with a self-contained image source for GitHub README rendering.
-    linkedin_url = esc(C["links"].get("linkedin", ""))
-    linkedin_logo = (
-        '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="11 8" class="orbit"/>'
-        '<circle cx="126" cy="157" r="72" fill="#07152B" stroke="#21416B" stroke-width="2"/>'
-        '<rect x="78" y="109" width="96" height="96" rx="20" fill="#174A86" stroke="#3B82F6" stroke-width="2.5"/>'
-        '<text x="126" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-5">in</text>'
-        '<circle cx="126" cy="157" r="66" fill="none" stroke="#3B82F6" stroke-width="2" class="pulse"/>'
-        + txt(126, 239, "LINKEDIN", 10, CYAN, 800, "middle")
-    )
+    # 01 — Clean editorial hero with a subtle animated portrait frame.
     body = (
-        '<circle cx="126" cy="157" r="87" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="11 8" class="orbit"/>'
-        '<circle cx="126" cy="157" r="76" fill="#050B18" stroke="#1D4ED8" stroke-width="2"/>'
-        f'<image x="60" y="91" width="132" height="132" href="{avatar_uri}" xlink:href="{avatar_uri}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
-        '<defs><clipPath id="avatar"><circle cx="126" cy="157" r="66"/></clipPath></defs>'
-        '<circle cx="126" cy="157" r="66" fill="none" stroke="#38BDF8" stroke-width="3" class="pulse"/>'
-        + txt(258, 107, "HELLO, WORLD  //  I AM", 14, CYAN, 800)
-        + txt(255, 166, C["name"], 55, FG, 800)
-        + txt(258, 202, "UNDERGRADUATE STUDENT  ·  CSE CORE", 18, VIOLET, 800)
-        + txt(258, 236, "Exploring technology and building through learning.", 15, MUTED)
-        + rect(855, 82, 370, 166, "#080D1A", 18, "#1D3B70")
-        + txt(880, 112, "BASED IN", 11, MUTED, 800)
-        + txt(880, 137, C["location"], 18, FG, 700)
-        + txt(880, 174, "STUDYING", 11, MUTED, 800)
-        + txt(880, 198, "B.Tech · CSE Core", 17, FG, 700)
-        + txt(880, 228, "SRGEC  /  INDIA", 12, CYAN, 800)
-        + '<rect x="258" y="253" width="965" height="3" rx="2" fill="url(#accent)"/>'
+        '<circle cx="145" cy="158" r="91" fill="none" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="4 11" class="orbit"/>'
+        '<circle cx="145" cy="158" r="82" fill="#0B1424" stroke="#2C4B70" stroke-width="1.5"/>'
+        '<defs><clipPath id="avatar"><circle cx="145" cy="158" r="74"/></clipPath></defs>'
+        f'<image x="71" y="84" width="148" height="148" href="{avatar_uri}" xlink:href="{avatar_uri}" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>'
+        '<circle cx="145" cy="158" r="74" fill="none" stroke="#60A5FA" stroke-width="2.5" class="pulse"/>'
+        + txt(286, 101, "UNDERGRADUATE STUDENT", 12, CYAN, 800)
+        + txt(280, 163, C["name"], 62, FG, 800)
+        + txt(286, 200, "B.Tech  ·  Computer Science & Engineering", 19, VIOLET, 700)
+        + txt(286, 235, "Learning by building practical, useful software.", 15, MUTED, 500)
+        + rect(870, 76, 355, 184, "#0B1424", 18, "#274565")
+        + txt(895, 106, "LOCATION", 10, MUTED, 800)
+        + txt(895, 130, C["location"], 17, FG, 700)
+        + txt(895, 165, "INSTITUTION", 10, MUTED, 800)
+        + txt(895, 189, "SRGEC  ·  Gudlavalleru", 16, FG, 700)
+        + txt(895, 222, "FOCUS", 10, MUTED, 800)
+        + txt(895, 244, "Web  ·  AI  ·  Computer Vision", 13, CYAN, 700)
+        + '<rect x="286" y="270" width="939" height="2.5" rx="2" fill="url(#accent)" opacity=".9"/>'
     )
-    save("01-header.svg", card("01 / Profile", body, 285, "WELCOME TO MY DIGITAL SPACE"))
+    save("01-header.svg", card("01 / Profile", body, 300, "COMPUTER SCIENCE  /  CSE CORE"))
 
-    # 02 — About panel.
+    # 02 — Focus areas.
     prompts = [
-        ("01  WHAT I BUILD", "AI-powered tools and practical software."),
-        ("02  WHAT I STUDY", "Computer Science and Engineering."),
-        ("03  WHAT I LEARN", "Python, full-stack and computer vision."),
-        ("04  MY APPROACH", "Learn by building. Improve every iteration.")
+        ("CURRENT STUDIES", "B.Tech CSE Core at SRGEC."),
+        ("BUILDING", "AI assistants, web applications and creative tools."),
+        ("EXPLORING", "Python, full-stack development and computer vision."),
+        ("APPROACH", "Learn by building, testing and improving.")
     ]
     body = ""
-    for i, (question, answer) in enumerate(prompts):
-        y = 83 + i * 43
-        body += rect(38, y-20, 495, 34, "#091A32", 10, "#1B3A63") + txt(55, y+2, question, 13, CYAN, 800)
-        body += rect(558, y-20, 680, 34, "#0C2242", 10, "#254D86") + txt(575, y+2, answer, 14, FG, 600)
-    save("02-about.svg", card("02 / About me", body, 260))
+    for i, (heading, description) in enumerate(prompts):
+        x = 38 + (i % 2) * 615
+        y = 78 + (i // 2) * 88
+        body += rect(x, y, 586, 68, "#0B1424", 14, "#274565")
+        body += txt(x+20, y+26, heading, 11, CYAN, 800)
+        body += txt(x+20, y+49, description, 14, FG, 600)
+    save("02-about.svg", card("02 / Focus areas", body, 260))
 
-    # 03 — Skill orbit / chips.
-    skills = (C.get("skills", []) + C.get("learning", []) + ["Git", "GitHub", "Arduino", "Raspberry Pi Pico", "Flask", "Computer Vision"])[:20]
+    # 03 — Technical foundations, current learning and practical tools.
+    skill_groups = [
+        ("FOUNDATIONS", ["HTML", "CSS"]),
+        ("LEARNING NOW", ["Python", "Full-stack", "AI-assisted dev", "Computer vision"]),
+        ("TOOLS & MAKING", ["AI tools", "Git & GitHub", "Arduino", "Raspberry Pi Pico", "Flask", "MS Office", "Photo design"])
+    ]
     body = ""
-    colors = [CYAN, VIOLET, PINK, MINT]
-    for i, skill in enumerate(skills):
-        x = 38 + (i % 5) * 245
-        y = 91 + (i // 5) * 48
-        color = colors[i % len(colors)]
-        body += f'<g class="float" style="animation-delay:{(i%5)*.18}s">{rect(x, y-24, 214, 32, "#091A32", 16, color)}{txt(x+107, y-3, skill, 13, color, 700, "middle")}</g>'
-    body += txt(40, 235, "CURRENT TOOLKIT  ·  GROWING WITH EVERY PROJECT", 11, MUTED, 800)
-    save("03-tech-stack.svg", card("03 / Skills & learning", body, 260))
+    for row, (label, items) in enumerate(skill_groups):
+        y = 94 + row * 61
+        body += txt(40, y+2, label, 12, MUTED, 800)
+        x = 285
+        for item in items:
+            width = max(76, min(190, len(item) * 8 + 30))
+            body += rect(x, y-21, width, 34, "#0B1424", 12, "#315276")
+            body += txt(x+width/2, y+1, item, 12, CYAN, 700, "middle")
+            x += width + 12
+    body += txt(40, 258, "A PRACTICAL TOOLKIT  ·  GROWING THROUGH PROJECTS", 10, MUTED, 800)
+    save("03-tech-stack.svg", card("03 / Skills & learning", body, 280))
 
     # 04 — Metrics and repository language distribution.
     metrics = [
@@ -178,7 +179,7 @@ def render(data):
     for i, (language, count) in enumerate(language_rows):
         y = 216 + i * 24
         body += txt(40, y, language, 12, MUTED, 600)
-        body += f'<rect x="330" y="{y-12}" width="760" height="9" rx="5" fill="#122947"/>'
+        body += f'<rect x="330" y="{y-12}" width="760" height="9" rx="5" fill="#13263F"/>'
         width = max(0, 760 * count / maximum) if count else 0
         body += f'<rect x="330" y="{y-12}" width="{width}" height="9" rx="5" fill="url(#accent)"/>'
         body += txt(1120, y, count, 12, CYAN, 700)
